@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pendulangan Intan — Mulok Bahasa & Budaya Banjar Kelas 6</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (Display) & Nunito (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-light: #38bdf8;
+      --primary-dark: #0369a1;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --success: #10b981;
+      --success-dark: #059669;
+      --danger: #ef4444;
+      --danger-dark: #dc2626;
+      --bg-soft: #f0f9ff;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Ukuran tombol ramah sentuh (FID min 60px) */
+    .touch-btn {
+      min-height: 52px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .touch-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Efek tombol 3D ceria */
+    .btn-cta {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      color: #451a03;
+      border-bottom: 5px solid #b45309;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+    }
+    .btn-cta:active {
+      border-bottom-width: 2px;
+      transform: translateY(3px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      border-bottom: 4px solid #0369a1;
+    }
+    .btn-primary:active {
+      border-bottom-width: 2px;
+      transform: translateY(2px);
+    }
+
+    /* Animasi ringan pedagogis */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes bounceFeedback {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.06); }
+      70% { transform: scale(0.98); }
+    }
+    .animate-bounce-once {
+      animation: bounceFeedback 0.45s ease;
+    }
+
+    @keyframes shakeFeedback {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeFeedback 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter {
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    /* Scrollbar halus */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e0f2fe;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #38bdf8;
+      border-radius: 999px;
+    }
+
+    /* Style khusus tab aktif */
+    .nav-item.active {
+      background-color: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+    .nav-item.active svg {
+      stroke: #ffffff;
+    }
+
+    /* Sembunyikan halaman non-aktif */
+    .page-section {
+      display: none;
+    }
+    .page-section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP BAR (Header & Progress Gamifikasi) -->
+  <header id="topHeader" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-sky-100 shadow-sm hidden">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Identitas Mini -->
+      <button onclick="navigateTo('beranda')" class="flex items-center gap-2.5 touch-btn px-2 rounded-2xl hover:bg-sky-50" title="Kembali ke Beranda">
+        <div class="w-11 h-11 rounded-2xl bg-sky-100 flex items-center justify-center border-2 border-sky-300 shrink-0">
+          <!-- Ikon Intan -->
+          <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none">
+            <polygon points="12,8 36,8 44,20 24,42 4,20" fill="#38bdf8" stroke="#0369a1" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="12,8 24,20 36,8" fill="#bae6fd" opacity="0.8"/>
+            <polygon points="4,20 24,20 24,42" fill="#0284c7" opacity="0.35"/>
+            <polyline points="4,20 44,20" stroke="#0369a1" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="text-left hidden sm:block leading-tight">
+          <div class="font-display font-bold text-sky-900 text-base">Pendulangan Intan</div>
+          <div class="text-xs font-bold text-sky-600">Mulok Banjar • Kelas 6</div>
+        </div>
+      </button>
+
+      <!-- Progress Bar & Skor -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="hidden md:flex flex-col w-40">
+          <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+            <span>Progres Belajar</span>
+            <span id="headerProgressText">0%</span>
+          </div>
+          <div class="w-full h-3 bg-sky-100 rounded-full overflow-hidden border border-sky-200">
+            <div id="headerProgressBar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-500 rounded-full transition-all duration-500" style="width: 10%"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 px-3 py-1.5 rounded-full">
+          <span class="text-lg">⭐</span>
+          <span id="headerPoints" class="font-display font-bold text-amber-900 text-base">0</span>
+          <span class="text-xs font-bold text-amber-800 hidden sm:inline">Poin</span>
+        </div>
+
+        <!-- Tombol Audio -->
+        <button id="soundToggleBtn" onclick="toggleSound()" class="w-11 h-11 rounded-2xl bg-sky-50 border-2 border-sky-200 flex items-center justify-center text-sky-700 hover:bg-sky-100 touch-btn" title="Aktif/Nonaktifkan Suara">
+          <span id="soundIcon" class="text-xl">🔊</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MENU NAVIGASI UTAMA (Konsisten & Scrollable di Mobile) -->
+    <nav class="bg-sky-50/90 border-t border-sky-100">
+      <div class="max-w-6xl mx-auto px-2 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-item shrink-0 flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-slate-700 hover:bg-white transition-all">
+          <span>🏠</span><span>Beranda</span>
+        </button>
+        <button onclick="navigateTo('apersepsi')" data-nav="apersepsi" class="nav-item shrink-0 flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-slate-700 hover:bg-white transition-all">
+          <span>💡</span><span>Pemantik</span>
+        </button>
+        <button onclick="navigateTo('materi')" data-nav="materi" class="nav-item shrink-0 flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-slate-700 hover:bg-white transition-all">
+          <span>📖</span><span>Materi</span>
+        </button>
+        <button onclick="navigateTo('aktivitas')" data-nav="aktivitas" class="nav-item shrink-0 flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-slate-700 hover:bg-white transition-all">
+          <span>🎯</span><span>Aktivitas</span>
+        </button>
+        <button onclick="navigateTo('game')" data-nav="game" class="nav-item shrink-0 flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-slate-700 hover:bg-white transition-all">
+          <span>🎮</span><span>Game</span>
+        </button>
+        <button onclick="navigateTo('latihan')" data-nav="latihan" class="nav-item shrink-0 flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-slate-700 hover:bg-white transition-all">
+          <span>📝</span><span>Latihan</span>
+        </button>
+        <button onclick="navigateTo('kuis')" data-nav="kuis" class="nav-item shrink-0 flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-slate-700 hover:bg-white transition-all">
+          <span>❓</span><span>Kuis</span>
+        </button>
+        <button onclick="navigateTo('hasil')" data-nav="hasil" class="nav-item shrink-0 flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-slate-700 hover:bg-white transition-all">
+          <span>🏆</span><span>Hasil</span>
+        </button>
+        <button onclick="navigateTo('refleksi')" data-nav="refleksi" class="nav-item shrink-0 flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-slate-700 hover:bg-white transition-all">
+          <span>💭</span><span>Refleksi</span>
+        </button>
+        <button onclick="navigateTo('petunjuk')" data-nav="petunjuk" class="nav-item shrink-0 flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl font-display font-semibold text-sm sm:text-base text-slate-700 hover:bg-white transition-all">
+          <span>📋</span><span>Petunjuk</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- ========================================================
+         1. HALAMAN PEMBUKA (COVER)
+    ========================================================= -->
+    <section id="page-beranda" class="page-section active page-enter">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-600 via-sky-500 to-teal-400 text-white shadow-2xl border-4 border-white">
+        <!-- Dekorasi Latar SVG Pegunungan Meratus & Sungai -->
+        <svg class="absolute bottom-0 left-0 w-full h-44 sm:h-60 opacity-30 pointer-events-none" viewBox="0 0 1200 240" preserveAspectRatio="none">
+          <path d="M0,180 Q150,70 320,160 T640,140 T960,110 T1200,150 L1200,240 L0,240 Z" fill="#0f766e"/>
+          <path d="M0,200 Q240,150 480,205 T960,185 T1200,200 L1200,240 L0,240 Z" fill="#0369a1"/>
+        </svg>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center p-6 sm:p-10 lg:p-12">
+          <!-- Kolom Kiri: Judul & Identitas -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm border border-white/40 px-4 py-1.5 rounded-full font-bold text-sm sm:text-base mb-4">
+              <span>✨</span>
+              <span>Muatan Lokal Bahasa & Budaya Banjar</span>
+            </div>
+
+            <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl leading-tight drop-shadow-sm mb-3">
+              BAB 6: Pendulangan Intan
+            </h1>
+            <p class="text-lg sm:text-xl font-semibold text-sky-50 mb-6 max-w-xl mx-auto lg:mx-0">
+              Kekayaan Alam & Industri Lokal — Mengenal proses pendulangan intan tradisional masyarakat Banjar di Kota Intan, Martapura.
+            </p>
+
+            <!-- Kartu Identitas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white/15 backdrop-blur-sm border border-white/30 rounded-2xl p-4 mb-7 text-left">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-400 text-amber-950 flex items-center justify-center text-xl shrink-0">🏫</div>
+                <div>
+                  <div class="text-xs font-bold text-sky-100 uppercase">Jenjang / Kelas</div>
+                  <div class="font-bold text-base">SD / Kelas 6 (Fase C)</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-400 text-emerald-950 flex items-center justify-center text-xl shrink-0">👨‍🏫</div>
+                <div>
+                  <div class="text-xs font-bold text-sky-100 uppercase">Penyusun Media</div>
+                  <div class="font-bold text-base">Muhammad Agus Salim, S.Pd</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tombol MULAI Besar -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+              <button onclick="startLearning()" class="btn-cta touch-btn px-10 py-4 rounded-2xl font-display font-bold text-xl sm:text-2xl flex items-center justify-center gap-3">
+                <span>MULAI BELAJAR</span>
+                <span>🚀</span>
+              </button>
+              <button onclick="navigateTo('petunjuk')" class="touch-btn px-6 py-4 rounded-2xl bg-white/20 hover:bg-white/30 border-2 border-white/60 font-display font-bold text-lg flex items-center justify-center gap-2">
+                <span>📋</span>
+                <span>Petunjuk</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Ilustrasi Maskot & Linggangan -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="relative w-64 h-64 sm:w-80 sm:h-80 animate-float">
+              <!-- Lingkaran Aura -->
+              <div class="absolute inset-0 bg-white/20 rounded-full blur-xl"></div>
+              <!-- SVG Maskot Si Galuh (Pendulang Muda Banjar) -->
+              <svg viewBox="0 0 320 320" class="w-full h-full relative z-10 drop-shadow-xl">
+                <!-- Intan Melayang Kiri & Kanan -->
+                <g transform="translate(28, 65) rotate(-15)">
+                  <polygon points="16,0 32,12 26,34 6,34 0,12" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                  <polygon points="16,0 24,14 8,14" fill="#7dd3fc"/>
+                </g>
+                <g transform="translate(252, 48) rotate(12)">
+                  <polygon points="18,0 36,14 29,38 7,38 0,14" fill="#bae6fd" stroke="#0369a1" stroke-width="3"/>
+                  <polygon points="18,0 26,16 10,16" fill="#38bdf8"/>
+                </g>
+                <!-- Bintang Kilau -->
+                <path d="M80 42 L84 52 L94 56 L84 60 L80 70 L76 60 L66 56 L76 52 Z" fill="#fde047"/>
+                <path d="M235 125 L238 132 L245 135 L238 138 L235 145 L232 138 L225 135 L232 132 Z" fill="#fde047"/>
+
+                <!-- Badan Maskot -->
+                <rect x="96" y="180" width="128" height="105" rx="40" fill="#ef4444" stroke="#7f1d1d" stroke-width="5"/>
+                <!-- Kerah Baju -->
+                <path d="M126 184 Q160 215 194 184" fill="#fef3c7" stroke="#7f1d1d" stroke-width="4"/>
+
+                <!-- Kepala -->
+                <circle cx="160" cy="135" r="56" fill="#fde68a" stroke="#92400e" stroke-width="5"/>
+                <!-- Pipi Merona -->
+                <circle cx="128" cy="148" r="9" fill="#fca5a5" opacity="0.7"/>
+                <circle cx="192" cy="148" r="9" fill="#fca5a5" opacity="0.7"/>
+                <!-- Mata Senang -->
+                <circle cx="140" cy="130" r="7" fill="#1e293b"/>
+                <circle cx="138" cy="127" r="2.5" fill="#ffffff"/>
+                <circle cx="180" cy="130" r="7" fill="#1e293b"/>
+                <circle cx="178" cy="127" r="2.5" fill="#ffffff"/>
+                <!-- Senyum Lebar -->
+                <path d="M142 150 Q160 170 178 150" fill="none" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+
+                <!-- Topi Caping / Pendulang Khas Banjar -->
+                <path d="M72 110 Q160 32 248 110 Q160 128 72 110 Z" fill="#f59e0b" stroke="#78350f" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M115 92 L160 58 L205 92" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="6,5"/>
+
+                <!-- Dulang Kayu (Linggangan) di Depan -->
+                <ellipse cx="160" cy="245" rx="92" ry="34" fill="#92400e" stroke="#451a03" stroke-width="5"/>
+                <ellipse cx="160" cy="240" rx="76" ry="24" fill="#b45309"/>
+                <!-- Butiran Air & Kerikil & Intan di dalam Linggangan -->
+                <circle cx="125" cy="240" r="6" fill="#d6d3d1"/>
+                <circle cx="195" cy="243" r="5" fill="#a8a29e"/>
+                <circle cx="145" cy="248" r="5" fill="#e7e5e4"/>
+                <polygon points="160,218 175,230 160,252 145,230" fill="#7dd3fc" stroke="#0284c7" stroke-width="3"/>
+              </svg>
+            </div>
+            <div class="bg-white text-sky-900 font-display font-bold px-5 py-2 rounded-full shadow-lg border-2 border-amber-300 -mt-3 relative z-20">
+              Halo! Aku <span class="text-sky-600">Si Galuh</span>, teman belajarmu! 👋
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Ringkas Tujuan Pembelajaran -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+        <div class="bg-white rounded-2xl p-4 border-2 border-sky-100 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-sky-100 text-2xl flex items-center justify-center shrink-0">🎯</div>
+          <div>
+            <h3 class="font-display font-bold text-sky-900">Tujuan Pembelajaran</h3>
+            <p class="text-sm text-slate-600">Mengenal proses pendulangan intan tradisional masyarakat Banjar.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border-2 border-amber-100 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-2xl flex items-center justify-center shrink-0">⏱️</div>
+          <div>
+            <h3 class="font-display font-bold text-amber-900">Alokasi Waktu</h3>
+            <p class="text-sm text-slate-600">2 × 35 menit (Pembelajaran Mendalam: Mindful, Meaningful, Joyful).</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border-2 border-emerald-100 shadow-sm flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-2xl flex items-center justify-center shrink-0">🎮</div>
+          <div>
+            <h3 class="font-display font-bold text-emerald-900">Aktivitas Seru</h3>
+            <p class="text-sm text-slate-600">Drag & Drop, Game Cari Intan, Susun Kata, Latihan, & Kuis 10 Soal!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         2. APERSEPSI & PERTANYAAN PEMANTIK
+    ========================================================= -->
+    <section id="page-apersepsi" class="page-section page-enter">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border-2 border-sky-100">
+        <div class="flex flex-col md:flex-row gap-6 items-center">
+          <!-- Maskot Berpikir -->
+          <div class="w-36 h-36 sm:w-44 sm:h-44 shrink-0 bg-sky-50 rounded-3xl p-3 border-2 border-sky-200 flex items-center justify-center">
+            <svg viewBox="0 0 180 180" class="w-full h-full">
+              <circle cx="90" cy="95" r="46" fill="#fde68a" stroke="#92400e" stroke-width="4"/>
+              <path d="M22 72 Q90 12 158 72 Q90 88 22 72 Z" fill="#f59e0b" stroke="#78350f" stroke-width="4"/>
+              <circle cx="72" cy="90" r="6" fill="#1e293b"/>
+              <circle cx="108" cy="90" r="6" fill="#1e293b"/>
+              <path d="M76 112 Q90 105 104 112" fill="none" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+              <text x="132" y="45" font-size="34" font-weight="bold" fill="#0284c7">?</text>
+            </svg>
+          </div>
+
+          <div class="flex-1 text-center md:text-left">
+            <span class="inline-block bg-amber-100 text-amber-900 font-bold text-sm px-4 py-1 rounded-full mb-2">
+              💡 Apersepsi & Pertanyaan Pemantik
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-sky-900 mb-3">
+              Mengapa Martapura Dijuluki "Kota Intan"?
+            </h2>
+            <p class="text-slate-700 text-base sm:text-lg mb-4">
+              Pernahkah kamu melihat batu permata yang berkilau indah? Martapura adalah ibukota Kabupaten Banjar yang terkenal di seluruh Indonesia karena batu permata <strong>intan</strong>!
+            </p>
+            <button onclick="speakText('Mengapa Martapura dijuluki Kota Intan? Karena di Martapura dan sekitarnya banyak dijual batu permata intan yang berkilau indah. Yuk kita pilih jawaban awalmu di bawah ini!')" class="touch-btn inline-flex items-center gap-2 bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold px-4 py-2 rounded-2xl border-2 border-sky-300">
+              <span>🔊</span><span>Dengarkan Narasi</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kartu Pertanyaan Pemantik Interaktif -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-7">
+          <div class="bg-sky-50 rounded-2xl p-5 border-2 border-sky-200">
+            <div class="text-3xl mb-2">💎</div>
+            <h3 class="font-display font-bold text-lg text-sky-900 mb-2">Pertanyaan 1</h3>
+            <p class="text-slate-700 text-sm sm:text-base mb-3">Menurutmu, di mana batu intan itu ditemukan?</p>
+            <div class="flex flex-col gap-2">
+              <button onclick="checkPemantik(this, true, 'Benar! Intan tersembunyi di dalam tanah atau pasir sungai.')" class="touch-btn px-4 py-2 rounded-xl bg-white border-2 border-sky-200 font-bold text-left hover:bg-sky-100">A. Di dalam tanah / sungai</button>
+              <button onclick="checkPemantik(this, false, 'Belum tepat. Intan bukan berasal dari pohon ya, coba pilih yang lain!')" class="touch-btn px-4 py-2 rounded-xl bg-white border-2 border-sky-200 font-bold text-left hover:bg-sky-100">B. Di atas pohon</button>
+            </div>
+            <p class="pemantik-fb mt-2 text-sm font-bold hidden"></p>
+          </div>
+
+          <div class="bg-amber-50 rounded-2xl p-5 border-2 border-amber-200">
+            <div class="text-3xl mb-2">🥣</div>
+            <h3 class="font-display font-bold text-lg text-amber-900 mb-2">Pertanyaan 2</h3>
+            <p class="text-slate-700 text-sm sm:text-base mb-3">Alat kayu berbentuk topi caping terbalik untuk mendulang disebut...</p>
+            <div class="flex flex-col gap-2">
+              <button onclick="checkPemantik(this, true, 'Hebat! Namanya Linggangan, alat tradisional khas Banjar.')" class="touch-btn px-4 py-2 rounded-xl bg-white border-2 border-amber-200 font-bold text-left hover:bg-amber-100">A. Linggangan</button>
+              <button onclick="checkPemantik(this, false, 'Coba lagi! Yang dimaksud berbentuk kerucut seperti caping terbalik.')" class="touch-btn px-4 py-2 rounded-xl bg-white border-2 border-amber-200 font-bold text-left hover:bg-amber-100">B. Bakul nasi</button>
+            </div>
+            <p class="pemantik-fb mt-2 text-sm font-bold hidden"></p>
+          </div>
+
+          <div class="bg-emerald-50 rounded-2xl p-5 border-2 border-emerald-200">
+            <div class="text-3xl mb-2">✨</div>
+            <h3 class="font-display font-bold text-lg text-emerald-900 mb-2">Pertanyaan 3</h3>
+            <p class="text-slate-700 text-sm sm:text-base mb-3">Apakah intan yang baru ditemukan sudah langsung berkilau?</p>
+            <div class="flex flex-col gap-2">
+              <button onclick="checkPemantik(this, false, 'Kurang tepat! Intan mentah (galuh) masih kusam dan harus digosok dulu.')" class="touch-btn px-4 py-2 rounded-xl bg-white border-2 border-emerald-200 font-bold text-left hover:bg-emerald-100">A. Langsung berkilau</button>
+              <button onclick="checkPemantik(this, true, 'Tepat sekali! Intan mentah disebut galuh dan harus digosok agar berkilau.')" class="touch-btn px-4 py-2 rounded-xl bg-white border-2 border-emerald-200 font-bold text-left hover:bg-emerald-100">B. Harus digosok dulu</button>
+            </div>
+            <p class="pemantik-fb mt-2 text-sm font-bold hidden"></p>
+          </div>
+        </div>
+
+        <!-- Video Mengenal Pendulangan Intan -->
+        <div class="mt-7 bg-gradient-to-br from-sky-50 to-amber-50 rounded-3xl p-5 sm:p-6 border-2 border-sky-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="inline-block bg-rose-100 text-rose-800 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full mb-1">
+                🎬 Ayo Menonton
+              </span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-sky-900">
+                Video: Mengenal Pendulangan Intan
+              </h3>
+              <p class="text-sm sm:text-base text-slate-600">
+                Simak video berikut untuk melihat secara langsung aktivitas pendulangan intan!
+              </p>
+            </div>
+            <a href="https://youtu.be/C7QPqc7CQCo?si=xOpdJen8vbJp74y_" target="_blank" rel="noopener noreferrer" class="touch-btn inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-display font-bold text-sm sm:text-base shadow-sm shrink-0">
+              <span>▶️</span><span>Buka di YouTube</span>
+            </a>
+          </div>
+          <div class="relative w-full overflow-hidden rounded-2xl border-2 border-sky-200 shadow-md bg-slate-900" style="padding-top: 56.25%;">
+            <iframe
+              class="absolute top-0 left-0 w-full h-full"
+              src="https://www.youtube.com/embed/C7QPqc7CQCo?rel=0"
+              title="Video Mengenal Pendulangan Intan"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="flex justify-between items-center mt-8 pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('beranda')" class="touch-btn px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-slate-700">⬅️ Beranda</button>
+          <button onclick="navigateTo('materi')" class="btn-primary touch-btn px-6 py-3 rounded-2xl font-display font-bold">Lanjut ke Materi ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         3. MATERI INTI (CHUNKING - 4 TAB)
+    ========================================================= -->
+    <section id="page-materi" class="page-section page-enter">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border-2 border-sky-100">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="inline-block bg-sky-100 text-sky-800 font-bold text-sm px-3.5 py-1 rounded-full mb-1">📖 Materi Inti</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-sky-900">Mengenal Pendulangan Intan</h2>
+          </div>
+          <button onclick="speakCurrentMateri()" class="touch-btn inline-flex items-center gap-2 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-4 py-2 rounded-2xl border-2 border-amber-300">
+            <span>🔊</span><span>Baca Suara</span>
+          </button>
+        </div>
+
+        <!-- Tab Navigasi Materi -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-6">
+          <button id="mtab-1" onclick="showMateriTab(1)" class="mtab-btn touch-btn px-3 py-3 rounded-2xl border-2 font-display font-bold text-sm sm:text-base bg-sky-600 text-white border-sky-600">1. Mengenal Intan</button>
+          <button id="mtab-2" onclick="showMateriTab(2)" class="mtab-btn touch-btn px-3 py-3 rounded-2xl border-2 font-display font-bold text-sm sm:text-base bg-sky-50 text-sky-900 border-sky-200">2. Tahapan & Alat</button>
+          <button id="mtab-3" onclick="showMateriTab(3)" class="mtab-btn touch-btn px-3 py-3 rounded-2xl border-2 font-display font-bold text-sm sm:text-base bg-sky-50 text-sky-900 border-sky-200">3. 3 Jenis Dulang</button>
+          <button id="mtab-4" onclick="showMateriTab(4)" class="mtab-btn touch-btn px-3 py-3 rounded-2xl border-2 font-display font-bold text-sm sm:text-base bg-sky-50 text-sky-900 border-sky-200">4. Wilayah & Kamus</button>
+        </div>
+
+        <!-- Konten Tab 1: Mengenal Pendulangan Intan -->
+        <div id="mcontent-1" class="mcontent space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-sky-50 rounded-3xl p-5 border-2 border-sky-200">
+            <div class="md:col-span-4 flex justify-center">
+              <div class="w-40 h-40 rounded-3xl bg-white border-2 border-sky-200 flex items-center justify-center shadow-sm">
+                <svg viewBox="0 0 120 120" class="w-28 h-28">
+                  <polygon points="30,22 90,22 110,50 60,104 10,50" fill="#7dd3fc" stroke="#0369a1" stroke-width="5" stroke-linejoin="round"/>
+                  <polygon points="30,22 60,50 90,22" fill="#e0f2fe"/>
+                  <polygon points="10,50 60,50 60,104" fill="#0284c7" opacity="0.3"/>
+                  <line x1="10" y1="50" x2="110" y2="50" stroke="#0369a1" stroke-width="4"/>
+                  <path d="M96 14 L99 22 L107 25 L99 28 L96 36 L93 28 L85 25 L93 22 Z" fill="#f59e0b"/>
+                </svg>
+              </div>
+            </div>
+            <div class="md:col-span-8 space-y-3 text-slate-700 text-base sm:text-lg">
+              <h3 class="font-display font-bold text-xl text-sky-900">Apa Itu Pendulangan Intan?</h3>
+              <ul class="list-disc pl-5 space-y-2">
+                <li><strong>Intan</strong> adalah batu permata yang memancarkan cahaya berkilauan.</li>
+                <li>Pekerjaan mencari intan dari dalam tanah disebut <strong>mandulang</strong>.</li>
+                <li>Di daerah Martapura, intan mentah yang baru ditemukan disebut <strong>"galuh"</strong>.</li>
+                <li>Supaya berkilau indah, intan mentah harus <strong>digosok</strong> terlebih dahulu.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 flex items-start gap-3">
+            <span class="text-2xl">✨</span>
+            <p class="text-sm sm:text-base text-amber-950"><strong>Tahukah Kamu?</strong> Pendulangan intan paling tua di Borneo bagian selatan berada di sekitar aliran <strong>Sungai Riam Kanan</strong> dan <strong>Sungai Riam Kiwa</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Konten Tab 2: Tahapan & Alat Tradisional -->
+        <div id="mcontent-2" class="mcontent hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 text-center">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-400 text-amber-950 font-display font-bold text-2xl flex items-center justify-center mb-2">1</div>
+              <div class="text-3xl mb-1">⛏️</div>
+              <h4 class="font-display font-bold text-lg text-amber-900">Manabuk</h4>
+              <p class="text-sm text-slate-700">Menggali tanah yang bercampur batu di lokasi pendulangan.</p>
+            </div>
+            <div class="bg-sky-50 rounded-2xl p-4 border-2 border-sky-200 text-center">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-500 text-white font-display font-bold text-2xl flex items-center justify-center mb-2">2</div>
+              <div class="text-3xl mb-1">💧</div>
+              <h4 class="font-display font-bold text-lg text-sky-900">Maangkat &amp; Cuci</h4>
+              <p class="text-sm text-slate-700">Mengangkut tanah ke sungai/kubangan lalu mencucinya dengan air.</p>
+            </div>
+            <div class="bg-emerald-50 rounded-2xl p-4 border-2 border-emerald-200 text-center">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500 text-white font-display font-bold text-2xl flex items-center justify-center mb-2">3</div>
+              <div class="text-3xl mb-1">🥣</div>
+              <h4 class="font-display font-bold text-lg text-emerald-900">Malinggang</h4>
+              <p class="text-sm text-slate-700">Memutar dulang kayu (<strong>linggangan</strong>) agar pasir terbuang.</p>
+            </div>
+            <div class="bg-purple-50 rounded-2xl p-4 border-2 border-purple-200 text-center">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-purple-500 text-white font-display font-bold text-2xl flex items-center justify-center mb-2">4</div>
+              <div class="text-3xl mb-1">💎</div>
+              <h4 class="font-display font-bold text-lg text-purple-900">Memilih Intan</h4>
+              <p class="text-sm text-slate-700">Memeriksa kerikil berat di dasar linggangan untuk menemukan <em>galuh</em>.</p>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/80 rounded-2xl p-5 border-2 border-amber-200 flex flex-col sm:flex-row items-center gap-4">
+            <svg viewBox="0 0 140 80" class="w-32 h-20 shrink-0">
+              <ellipse cx="70" cy="40" rx="60" ry="26" fill="#92400e" stroke="#451a03" stroke-width="4"/>
+              <ellipse cx="70" cy="36" rx="48" ry="18" fill="#b45309"/>
+              <polygon points="70,22 80,31 70,45 60,31" fill="#7dd3fc" stroke="#0284c7" stroke-width="2.5"/>
+            </svg>
+            <div>
+              <h4 class="font-display font-bold text-lg text-amber-950">Alat Utama: Linggangan</h4>
+              <p class="text-slate-700 text-sm sm:text-base">Linggangan adalah dulang kayu berbentuk kerucut seperti <strong>topi caping terbalik</strong> yang digunakan untuk memisahkan tanah, pasir, batu, dan intan.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Konten Tab 3: 3 Jenis Pendulangan -->
+        <div id="mcontent-3" class="mcontent hidden">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-sky-50 rounded-2xl p-5 border-2 border-sky-200">
+              <div class="text-4xl mb-2">🤿</div>
+              <h3 class="font-display font-bold text-xl text-sky-900 mb-2">1. Pasiraman</h3>
+              <p class="text-slate-700 text-sm sm:text-base">Tanah yang mengandung intan diambil dengan cara <strong>menyelam</strong> di dasar sungai. Biasanya dilakukan saat musim kemarau ketika air surut.</p>
+            </div>
+            <div class="bg-emerald-50 rounded-2xl p-5 border-2 border-emerald-200">
+              <div class="text-4xl mb-2">🪣</div>
+              <h3 class="font-display font-bold text-xl text-emerald-900 mb-2">2. Luang Surut</h3>
+              <p class="text-slate-700 text-sm sm:text-base">Letak intannya <strong>dekat permukaan tanah</strong> sehingga tidak perlu menggali terlalu dalam. Air di dalam lubang ditimba atau dipompa.</p>
+            </div>
+            <div class="bg-amber-50 rounded-2xl p-5 border-2 border-amber-200">
+              <div class="text-4xl mb-2">🪜</div>
+              <h3 class="font-display font-bold text-xl text-amber-900 mb-2">3. Luang Dalam</h3>
+              <p class="text-slate-700 text-sm sm:text-base">Letak intannya <strong>jauh di dalam tanah</strong>. Kedalamannya dihitung dengan ukuran tangga (± 1,5 m), bisa mencapai 16 tangga (<strong>24 meter</strong>)!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Konten Tab 4: Wilayah & Kamus Mini -->
+        <div id="mcontent-4" class="mcontent hidden space-y-5">
+          <div class="bg-sky-50 rounded-2xl p-5 border-2 border-sky-200">
+            <h3 class="font-display font-bold text-xl text-sky-900 mb-3">🗺️ Wilayah Penghasil Intan</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm sm:text-base">
+              <div class="bg-white p-3 rounded-xl border border-sky-200"><strong>Kec. Cempaka</strong> (Banjarbaru): Banyu Irang, Pumpung, Sungai Tiung. <em>(Intan Tri Sakti, Galuh Cempaka)</em></div>
+              <div class="bg-white p-3 rounded-xl border border-sky-200"><strong>Kec. Karang Intan:</strong> Awang Bangkal, Aranio, Mali-Mali. <em>(Si Jalun, Si Kijip, Puteri Gumilir Awan)</em></div>
+              <div class="bg-white p-3 rounded-xl border border-sky-200"><strong>Kec. Simpang Empat:</strong> Sungai Jaring, Bumi Rata, Luk Cantung, Sungai Pinang.</div>
+              <div class="bg-white p-3 rounded-xl border border-sky-200"><strong>Kec. Mataraman:</strong> Mali'i, Takuti, Selan.</div>
+              <div class="bg-white p-3 rounded-xl border border-sky-200"><strong>Kec. Astambul:</strong> Pamatang Danau, Jati, Pingaran.</div>
+              <div class="bg-white p-3 rounded-xl border border-sky-200"><strong>Kec. Pengaron:</strong> Luk Tunggul, Maniapun, Belimbing.</div>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 rounded-2xl p-5 border-2 border-amber-200">
+            <h3 class="font-display font-bold text-xl text-amber-900 mb-3">📚 Kamus Mini Bahasa Banjar</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-sm sm:text-base">
+              <div class="bg-white p-2.5 rounded-xl border border-amber-200"><strong>andak</strong>: tempat</div>
+              <div class="bg-white p-2.5 rounded-xl border border-amber-200"><strong>isap</strong>: sedot</div>
+              <div class="bg-white p-2.5 rounded-xl border border-amber-200"><strong>hulu</strong>: udik sungai</div>
+              <div class="bg-white p-2.5 rounded-xl border border-amber-200"><strong>ganal</strong>: besar</div>
+              <div class="bg-white p-2.5 rounded-xl border border-amber-200"><strong>manabuk</strong>: menggali</div>
+              <div class="bg-white p-2.5 rounded-xl border border-amber-200"><strong>manyalam</strong>: menyelam</div>
+              <div class="bg-white p-2.5 rounded-xl border border-amber-200"><strong>sakira</strong>: supaya</div>
+              <div class="bg-white p-2.5 rounded-xl border border-amber-200"><strong>tatamu</strong>: menemukan</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="flex justify-between items-center mt-8 pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('apersepsi')" class="touch-btn px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-slate-700">⬅️ Pemantik</button>
+          <button onclick="navigateTo('aktivitas')" class="btn-primary touch-btn px-6 py-3 rounded-2xl font-display font-bold">Lanjut ke Aktivitas ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         4. AKTIVITAS INTERAKTIF (Urutkan & Matching)
+    ========================================================= -->
+    <section id="page-aktivitas" class="page-section page-enter">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border-2 border-sky-100 space-y-8">
+        <div>
+          <span class="inline-block bg-emerald-100 text-emerald-800 font-bold text-sm px-3.5 py-1 rounded-full mb-1">🎯 Aktivitas Interaktif</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-sky-900">Ayo Urutkan & Pasangkan!</h2>
+          <p class="text-slate-600">Klik kartu secara berurutan (mudah di Papan Interaktif FID & Smartphone) untuk mendapatkan poin bintang!</p>
+        </div>
+
+        <!-- Aktivitas 1: Urutkan Tahapan Pendulangan -->
+        <div class="bg-sky-50 rounded-3xl p-5 border-2 border-sky-200">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+            <h3 class="font-display font-bold text-xl text-sky-900">Aktivitas 1: Urutkan 4 Tahap Pendulangan Intan</h3>
+            <button onclick="resetUrutkan()" class="touch-btn px-4 py-2 rounded-xl bg-white border-2 border-sky-300 font-bold text-sky-800 text-sm">🔄 Ulangi</button>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 mb-3">Klik kotak tahap di bawah ini sesuai urutan yang benar (1 sampai 4):</p>
+
+          <!-- Pilihan Acak -->
+          <div id="urutPool" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4"></div>
+
+          <!-- Slot Hasil Urutan -->
+          <div class="bg-white rounded-2xl p-4 border-2 border-dashed border-sky-300">
+            <div class="text-xs font-bold text-sky-600 uppercase mb-2">Urutan Pilihanmu:</div>
+            <div id="urutResult" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 min-h-[60px]">
+              <p class="text-slate-400 text-sm col-span-full py-3 text-center">Belum ada tahap yang dipilih...</p>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <button onclick="checkUrutkan()" class="btn-cta touch-btn px-6 py-3 rounded-2xl font-display font-bold">✓ Periksa Urutan</button>
+            <span id="urutFeedback" class="font-bold text-base"></span>
+          </div>
+        </div>
+
+        <!-- Aktivitas 2: Matching Kosakata Banjar -->
+        <div class="bg-amber-50 rounded-3xl p-5 border-2 border-amber-200">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+            <h3 class="font-display font-bold text-xl text-amber-900">Aktivitas 2: Pasangkan Kosakata Banjar</h3>
+            <button onclick="resetMatching()" class="touch-btn px-4 py-2 rounded-xl bg-white border-2 border-amber-300 font-bold text-amber-900 text-sm">🔄 Ulangi</button>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 mb-4">Klik satu kata <strong>Bahasa Banjar</strong> (kiri), lalu klik artinya dalam <strong>Bahasa Indonesia</strong> (kanan)!</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div id="matchLeft" class="space-y-2.5"></div>
+            <div id="matchRight" class="space-y-2.5"></div>
+          </div>
+          <p id="matchFeedback" class="mt-3 font-bold text-base"></p>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('materi')" class="touch-btn px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-slate-700">⬅️ Materi</button>
+          <button onclick="navigateTo('game')" class="btn-primary touch-btn px-6 py-3 rounded-2xl font-display font-bold">Main Game Seru ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         5. GAME EDUKASI (Cari Intan Galuh & Susun Kata)
+    ========================================================= -->
+    <section id="page-game" class="page-section page-enter">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border-2 border-sky-100 space-y-8">
+        <div>
+          <span class="inline-block bg-purple-100 text-purple-800 font-bold text-sm px-3.5 py-1 rounded-full mb-1">🎮 Game Edukasi</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-sky-900">Petualangan Mendulang Intan!</h2>
+        </div>
+
+        <!-- Game 1: Mini Game Cari Intan di Pasir -->
+        <div class="bg-gradient-to-br from-amber-100 to-sky-100 rounded-3xl p-5 border-2 border-amber-300">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-display font-bold text-xl text-amber-950">Game 1: Cari Intan "Galuh" di Linggangan!</h3>
+              <p class="text-sm text-slate-700">Temukan <strong>3 butir intan</strong> yang tersembunyi di antara batu dan pasir!</p>
+            </div>
+            <div class="bg-white px-4 py-2 rounded-2xl border-2 border-amber-300 font-display font-bold text-amber-900">
+              Ditemukan: <span id="diamondFoundCount">0</span> / 3 💎
+            </div>
+          </div>
+          <div id="digGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 my-4"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="initDigGame()" class="btn-primary touch-btn px-5 py-2.5 rounded-2xl font-display font-bold">🔄 Acak Ulang Pasir</button>
+            <span id="digFeedback" class="font-bold text-sky-900"></span>
+          </div>
+        </div>
+
+        <!-- Game 2: Susun Kata Istilah Pendulangan -->
+        <div class="bg-emerald-50 rounded-3xl p-5 border-2 border-emerald-200">
+          <h3 class="font-display font-bold text-xl text-emerald-900 mb-1">Game 2: Susun Kata Istilah Banjar</h3>
+          <p id="scrambleHint" class="text-slate-700 font-semibold mb-4">Petunjuk: Alat kayu berbentuk kerucut untuk mendulang intan.</p>
+
+          <div id="scrambleAnswerBox" class="flex flex-wrap justify-center gap-2 min-h-[58px] bg-white rounded-2xl p-3 border-2 border-dashed border-emerald-300 mb-4"></div>
+          <div id="scrambleLetters" class="flex flex-wrap justify-center gap-2 mb-4"></div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="checkScramble()" class="btn-cta touch-btn px-6 py-2.5 rounded-2xl font-display font-bold">✓ Cek Kata</button>
+            <button onclick="clearScramble()" class="touch-btn px-5 py-2.5 rounded-2xl bg-white border-2 border-emerald-300 font-bold text-emerald-900">🧹 Hapus</button>
+            <button onclick="nextScramble()" class="touch-btn px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold">Soal Berikutnya ➡️</button>
+          </div>
+          <p id="scrambleFeedback" class="text-center font-bold mt-3"></p>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('aktivitas')" class="touch-btn px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-slate-700">⬅️ Aktivitas</button>
+          <button onclick="navigateTo('latihan')" class="btn-primary touch-btn px-6 py-3 rounded-2xl font-display font-bold">Lanjut ke Latihan ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         6. LATIHAN DENGAN FEEDBACK LANGSUNG (Benar / Salah)
+    ========================================================= -->
+    <section id="page-latihan" class="page-section page-enter">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border-2 border-sky-100">
+        <div class="mb-6">
+          <span class="inline-block bg-amber-100 text-amber-800 font-bold text-sm px-3.5 py-1 rounded-full mb-1">📝 Latihan (Ayo Menandai)</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-sky-900">Benar (✓) atau Salah (✗)?</h2>
+          <p class="text-slate-600">Pilih tombol <strong>✓ Benar</strong> atau <strong>✗ Salah</strong> untuk setiap pernyataan di bawah ini.</p>
+        </div>
+
+        <div id="latihanList" class="space-y-4"></div>
+
+        <!-- Navigasi Bawah -->
+        <div class="flex justify-between items-center mt-8 pt-4 border-t border-slate-100">
+          <button onclick="navigateTo('game')" class="touch-btn px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-slate-700">⬅️ Game</button>
+          <button onclick="navigateTo('kuis')" class="btn-cta touch-btn px-6 py-3 rounded-2xl font-display font-bold">Mulai Kuis Akhir (10 Soal) ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         7. KUIS AKHIR (10 SOAL PILIHAN GANDA)
+    ========================================================= -->
+    <section id="page-kuis" class="page-section page-enter">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border-2 border-sky-100">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block bg-sky-100 text-sky-800 font-bold text-sm px-3.5 py-1 rounded-full mb-1">❓ Kuis Akhir (Evaluasi)</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-sky-900">Uji Pemahaman Pendulangan Intan</h2>
+          </div>
+          <div class="bg-sky-50 border-2 border-sky-200 px-4 py-2 rounded-2xl font-display font-bold text-sky-900">
+            Soal <span id="quizNumber">1</span> / 10
+          </div>
+        </div>
+
+        <!-- Progress Bar Kuis -->
+        <div class="w-full h-4 bg-sky-100 rounded-full overflow-hidden mb-6 border border-sky-200">
+          <div id="quizProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-amber-400 transition-all duration-300" style="width: 10%"></div>
+        </div>
+
+        <!-- Wadah Soal -->
+        <div id="quizContainer" class="bg-sky-50/70 rounded-3xl p-5 sm:p-7 border-2 border-sky-200">
+          <h3 id="quizQuestion" class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-5"></h3>
+          <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="quizFeedbackBox" class="hidden mt-5 p-4 rounded-2xl border-2"></div>
+        </div>
+
+        <div class="flex justify-between items-center mt-6">
+          <button onclick="resetQuiz()" class="touch-btn px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 font-display font-bold text-slate-700">🔄 Ulangi Kuis</button>
+          <button id="quizNextBtn" onclick="nextQuizQuestion()" class="btn-primary touch-btn px-7 py-3 rounded-2xl font-display font-bold hidden">Soal Selanjutnya ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         8. HALAMAN HASIL BELAJAR
+    ========================================================= -->
+    <section id="page-hasil" class="page-section page-enter">
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-sky-100 text-center">
+        <div id="resultBadgeIcon" class="text-7xl mb-3 animate-float">🏆</div>
+        <h2 id="resultBadgeTitle" class="font-display font-bold text-3xl sm:text-4xl text-sky-900 mb-2">Ayo Selesaikan Kuis!</h2>
+        <p id="resultBadgeMsg" class="text-slate-600 text-lg max-w-xl mx-auto mb-6">
+          Kerjakan Kuis Akhir 10 soal untuk melihat skor, badge penghargaan, dan rekomendasi belajarmu.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto mb-8">
+          <div class="bg-sky-50 rounded-2xl p-4 border-2 border-sky-200">
+            <div class="text-xs font-bold text-sky-700 uppercase">Skor Kuis</div>
+            <div id="resScore" class="font-display font-bold text-3xl text-sky-900">0</div>
+          </div>
+          <div class="bg-emerald-50 rounded-2xl p-4 border-2 border-emerald-200">
+            <div class="text-xs font-bold text-emerald-700 uppercase">Benar</div>
+            <div id="resCorrect" class="font-display font-bold text-3xl text-emerald-900">0</div>
+          </div>
+          <div class="bg-rose-50 rounded-2xl p-4 border-2 border-rose-200">
+            <div class="text-xs font-bold text-rose-700 uppercase">Salah</div>
+            <div id="resWrong" class="font-display font-bold text-3xl text-rose-900">0</div>
+          </div>
+          <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200">
+            <div class="text-xs font-bold text-amber-700 uppercase">Total Poin</div>
+            <div id="resTotalPoints" class="font-display font-bold text-3xl text-amber-900">0</div>
+          </div>
+        </div>
+
+        <div id="resRecommendation" class="max-w-2xl mx-auto bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 text-left mb-7">
+          <h4 class="font-display font-bold text-amber-900 mb-1">💡 Ringkasan & Rekomendasi</h4>
+          <p class="text-sm sm:text-base text-slate-700">Kamu telah mempelajari pengertian mandulang, intan mentah (<em>galuh</em>), alat <em>linggangan</em>, 3 jenis pendulangan (<em>pasiraman, luang surut, luang dalam</em>), serta wilayah penghasil intan di Banjar dan Banjarbaru.</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="navigateTo('kuis'); resetQuiz();" class="btn-primary touch-btn px-6 py-3 rounded-2xl font-display font-bold">🔄 Ulangi Kuis</button>
+          <button onclick="navigateTo('refleksi')" class="btn-cta touch-btn px-6 py-3 rounded-2xl font-display font-bold">💭 Lanjut Refleksi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         9. REFLEKSI PESERTA DIDIK & PENUTUP
+    ========================================================= -->
+    <section id="page-refleksi" class="page-section page-enter">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border-2 border-sky-100 space-y-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="inline-block bg-purple-100 text-purple-800 font-bold text-sm px-3.5 py-1 rounded-full mb-2">💭 Refleksi Peserta Didik</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-sky-900">Bagaimana Perasaanmu Belajar Hari Ini?</h2>
+        </div>
+
+        <!-- Pilih Emoji -->
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="selectEmoji(this, 'Senang sekali belajar budaya Banjar!')" class="emoji-btn touch-btn flex flex-col items-center px-5 py-3 rounded-2xl bg-sky-50 border-2 border-sky-200 hover:bg-sky-100">
+            <span class="text-4xl mb-1">🤩</span>
+            <span class="font-bold text-sm">Sangat Senang</span>
+          </button>
+          <button onclick="selectEmoji(this, 'Seru dan mudah dipahami!')" class="emoji-btn touch-btn flex flex-col items-center px-5 py-3 rounded-2xl bg-sky-50 border-2 border-sky-200 hover:bg-sky-100">
+            <span class="text-4xl mb-1">😊</span>
+            <span class="font-bold text-sm">Senang</span>
+          </button>
+          <button onclick="selectEmoji(this, 'Lumayan, aku mau belajar lagi!')" class="emoji-btn touch-btn flex flex-col items-center px-5 py-3 rounded-2xl bg-sky-50 border-2 border-sky-200 hover:bg-sky-100">
+            <span class="text-4xl mb-1">🤔</span>
+            <span class="font-bold text-sm">Biasa Saja</span>
+          </button>
+        </div>
+
+        <!-- Pertanyaan Refleksi Singkat -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+          <div>
+            <label class="block font-bold text-slate-800 mb-1.5">1. Apa yang paling kamu sukai dari materi ini?</label>
+            <textarea id="refLike" rows="3" placeholder="Contoh: Game mencari intan dan mengenal linggangan..." class="w-full rounded-2xl border-2 border-sky-200 p-3 focus:outline-none focus:border-sky-500"></textarea>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-800 mb-1.5">2. Bagian mana yang ingin kamu pelajari lebih lanjut?</label>
+            <textarea id="refMore" rows="3" placeholder="Contoh: Cara menggosok intan agar berkilau..." class="w-full rounded-2xl border-2 border-sky-200 p-3 focus:outline-none focus:border-sky-500"></textarea>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button onclick="submitRefleksi()" class="btn-cta touch-btn px-8 py-3 rounded-2xl font-display font-bold text-lg">💾 Simpan Refleksi</button>
+          <p id="refFeedback" class="mt-3 font-bold text-emerald-700"></p>
+        </div>
+
+        <!-- Penutup & Motivasi -->
+        <div class="bg-gradient-to-r from-sky-600 to-teal-500 text-white rounded-3xl p-6 text-center mt-8">
+          <h3 class="font-display font-bold text-2xl mb-2">Terima Kasih, Hebat Sekali! 🌟</h3>
+          <p class="max-w-2xl mx-auto text-sky-50 mb-4">
+            Seperti para pendulang intan yang sabar dan tekun hingga menemukan permata <em>galuh</em> yang berharga, teruslah semangat belajar dan bangga dengan budaya Banjar!
+          </p>
+          <p class="text-sm font-bold text-amber-200">
+            Dibuat oleh: Muhammad Agus Salim, S.Pd • SDN Sekumpul 2 • 2026
+          </p>
+          <div class="flex justify-center gap-3 mt-4">
+            <button onclick="navigateTo('beranda')" class="touch-btn px-6 py-2.5 rounded-2xl bg-white text-sky-900 font-display font-bold">🏠 Kembali ke Beranda</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         10. PETUNJUK PENGGUNAAN
+    ========================================================= -->
+    <section id="page-petunjuk" class="page-section page-enter">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-md border-2 border-sky-100">
+        <span class="inline-block bg-sky-100 text-sky-800 font-bold text-sm px-3.5 py-1 rounded-full mb-1">📋 Petunjuk</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-sky-900 mb-5">Panduan Penggunaan Media</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-sky-50 p-5 rounded-2xl border-2 border-sky-200">
+            <h3 class="font-display font-bold text-lg text-sky-900 mb-2">1. Cara Navigasi</h3>
+            <p class="text-slate-700">Gunakan menu di bagian atas untuk berpindah antar halaman (Beranda, Pemantik, Materi, Aktivitas, Game, Latihan, Kuis, Hasil, Refleksi).</p>
+          </div>
+          <div class="bg-amber-50 p-5 rounded-2xl border-2 border-amber-200">
+            <h3 class="font-display font-bold text-lg text-amber-900 mb-2">2. Fitur Suara</h3>
+            <p class="text-slate-700">Klik tombol <strong>🔊</strong> di kanan atas untuk mengaktifkan atau mematikan efek suara. Pada halaman Materi, klik <strong>Baca Suara</strong> untuk mendengarkan narasi.</p>
+          </div>
+          <div class="bg-emerald-50 p-5 rounded-2xl border-2 border-emerald-200">
+            <h3 class="font-display font-bold text-lg text-emerald-900 mb-2">3. Poin & Bintang</h3>
+            <p class="text-slate-700">Setiap aktivitas, game, latihan, dan kuis yang kamu kerjakan dengan benar akan menambah poin bintangmu secara otomatis.</p>
+          </div>
+          <div class="bg-purple-50 p-5 rounded-2xl border-2 border-purple-200">
+            <h3 class="font-display font-bold text-lg text-purple-900 mb-2">4. Ramah FID, Laptop & HP</h3>
+            <p class="text-slate-700">Seluruh tombol dirancang besar agar mudah disentuh menggunakan jari di Papan Interaktif Digital (FID) maupun Smartphone.</p>
+          </div>
+        </div>
+
+        <div class="mt-6 text-center">
+          <button onclick="navigateTo('beranda')" class="btn-primary touch-btn px-7 py-3 rounded-2xl font-display font-bold">🏠 Kembali ke Beranda</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JAVASCRIPT UTAMA (Interaktivitas, Suara, LocalStorage) -->
+  <script>
+    // ==============================
+    // STATE & LOCAL STORAGE
+    // ==============================
+    let state = {
+      points: 0,
+      soundOn: true,
+      visited: ['beranda'],
+      quizScore: 0,
+      quizCorrect: 0,
+      quizWrong: 0
+    };
+
+    try {
+      const saved = localStorage.getItem('mpi_pendulangan_intan_v1');
+      if (saved) state = { ...state, ...JSON.parse(saved) };
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem('mpi_pendulangan_intan_v1', JSON.stringify(state));
+      } catch (e) {}
+      updateHeaderUI();
+    }
+
+    function addPoints(amount) {
+      state.points += amount;
+      saveState();
+    }
+
+    function updateHeaderUI() {
+      document.getElementById('headerPoints').textContent = state.points;
+      const totalPages = 9;
+      const pct = Math.min(100, Math.round((state.visited.length / totalPages) * 100));
+      document.getElementById('headerProgressBar').style.width = pct + '%';
+      document.getElementById('headerProgressText').textContent = pct + '%';
+      document.getElementById('soundIcon').textContent = state.soundOn ? '🔊' : '🔇';
+    }
+
+    // ==============================
+    // EFEK SUARA (Web Audio API)
+    // ==============================
+    let audioCtx = null;
+    function playBeep(type) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'ok') {
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+          osc.start(); osc.stop(audioCtx.currentTime + 0.25);
+        } else if (type === 'err') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(260, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.2);
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.22);
+          osc.start(); osc.stop(audioCtx.currentTime + 0.22);
+        } else {
+          osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+          osc.start(); osc.stop(audioCtx.currentTime + 0.08);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      saveState();
+      if (state.soundOn) playBeep('click');
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'id-ID';
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ==============================
+    // NAVIGASI HALAMAN
+    // ==============================
+    function navigateTo(pageId) {
+      playBeep('click');
+      window.speechSynthesis?.cancel();
+
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      // Tampilkan top header kecuali di cover beranda
+      const topHeader = document.getElementById('topHeader');
+      if (pageId === 'beranda') {
+        topHeader.classList.add('hidden');
+      } else {
+        topHeader.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === pageId);
+      });
+
+      if (!state.visited.includes(pageId)) {
+        state.visited.push(pageId);
+        saveState();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startLearning() {
+      playBeep('ok');
+      navigateTo('apersepsi');
+    }
+
+    // ==============================
+    // APERSEPSI / PEMANTIK
+    // ==============================
+    function checkPemantik(btn, isCorrect, msg) {
+      const card = btn.closest('div.rounded-2xl');
+      const fb = card.querySelector('.pemantik-fb');
+      fb.classList.remove('hidden', 'text-emerald-700', 'text-rose-600');
+      if (isCorrect) {
+        playBeep('ok');
+        fb.textContent = '✓ ' + msg;
+        fb.classList.add('text-emerald-700');
+        btn.classList.add('bg-emerald-100', 'border-emerald-500');
+      } else {
+        playBeep('err');
+        fb.textContent = '✗ ' + msg;
+        fb.classList.add('text-rose-600');
+        btn.classList.add('animate-shake');
+        setTimeout(() => btn.classList.remove('animate-shake'), 400);
+      }
+    }
+
+    // ==============================
+    // MATERI TABS
+    // ==============================
+    let currentMateriTab = 1;
+    function showMateriTab(num) {
+      playBeep('click');
+      currentMateriTab = num;
+      document.querySelectorAll('.mcontent').forEach(el => el.classList.add('hidden'));
+      document.getElementById('mcontent-' + num).classList.remove('hidden');
+      document.querySelectorAll('.mtab-btn').forEach(btn => {
+        btn.classList.remove('bg-sky-600', 'text-white', 'border-sky-600');
+        btn.classList.add('bg-sky-50', 'text-sky-900', 'border-sky-200');
+      });
+      const active = document.getElementById('mtab-' + num);
+      active.classList.add('bg-sky-600', 'text-white', 'border-sky-600');
+      active.classList.remove('bg-sky-50', 'text-sky-900', 'border-sky-200');
+    }
+
+    function speakCurrentMateri() {
+      const texts = {
+        1: 'Intan adalah batu permata yang memancarkan cahaya berkilauan. Di daerah Martapura, intan yang baru ditemukan masih berupa batu mentah yang disebut galuh. Agar berkilau, galuh harus digosok terlebih dahulu.',
+        2: 'Empat tahap pendulangan intan tradisional: Pertama manabuk atau menggali tanah. Kedua maangkat dan mencuci di air. Ketiga malinggang atau memutar linggangan. Keempat memilih intan atau galuh.',
+        3: 'Ada tiga jenis pendulangan intan tradisional: Pertama Pasiraman yaitu menyelam di dasar sungai. Kedua Luang Surut yang dekat permukaan tanah. Ketiga Luang Dalam yang jauh di dalam tanah hingga 24 meter.',
+        4: 'Wilayah penghasil intan diantaranya Kecamatan Cempaka, Karang Intan, Simpang Empat, Mataraman, Astambul, dan Pengaron.'
+      };
+      speakText(texts[currentMateriTab] || texts[1]);
+    }
+
+    // ==============================
+    // AKTIVITAS 1: URUTKAN TAHAPAN
+    // ==============================
+    const urutCorrectOrder = [
+      { id: 1, text: '1. Manabuk (Menggali tanah)' },
+      { id: 2, text: '2. Maangkat & Mencuci di air' },
+      { id: 3, text: '3. Malinggang (Putar dulang)' },
+      { id: 4, text: '4. Memilih / Mengambil intan' }
+    ];
+    let urutPicked = [];
+
+    function resetUrutkan() {
+      urutPicked = [];
+      const shuffled = [...urutCorrectOrder].sort(() => Math.random() - 0.5);
+      const pool = document.getElementById('urutPool');
+      pool.innerHTML = '';
+      shuffled.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'touch-btn p-3 rounded-2xl bg-white border-2 border-sky-300 font-bold text-sky-900 hover:bg-sky-100 text-sm sm:text-base';
+        btn.textContent = item.text.replace(/^\d+\.\s*/, '');
+        btn.onclick = () => {
+          if (urutPicked.find(p => p.id === item.id)) return;
+          playBeep('click');
+          urutPicked.push(item);
+          btn.disabled = true;
+          btn.classList.add('opacity-40');
+          renderUrutResult();
+        };
+        pool.appendChild(btn);
+      });
+      renderUrutResult();
+      document.getElementById('urutFeedback').textContent = '';
+    }
+
+    function renderUrutResult() {
+      const box = document.getElementById('urutResult');
+      if (urutPicked.length === 0) {
+        box.innerHTML = '<p class="text-slate-400 text-sm col-span-full py-3 text-center">Belum ada tahap yang dipilih...</p>';
+        return;
+      }
+      box.innerHTML = urutPicked.map((item, idx) =>
+        `<div class="p-3 rounded-xl bg-sky-100 border-2 border-sky-300 font-bold text-sky-900 text-sm">${idx + 1}. ${item.text.replace(/^\d+\.\s*/, '')}</div>`
+      ).join('');
+    }
+
+    function checkUrutkan() {
+      const fb = document.getElementById('urutFeedback');
+      if (urutPicked.length < 4) {
+        playBeep('err');
+        fb.textContent = 'Pilih keempat tahap terlebih dahulu ya!';
+        fb.className = 'font-bold text-amber-700';
+        return;
+      }
+      const isOk = urutPicked.every((item, idx) => item.id === idx + 1);
+      if (isOk) {
+        playBeep('ok');
+        addPoints(20);
+        fb.textContent = '✓ Hebat! Urutanmu 100% tepat! (+20 Poin)';
+        fb.className = 'font-bold text-emerald-700';
+      } else {
+        playBeep('err');
+        fb.textContent = '✗ Belum tepat. Ingat: gali dulu, cuci, linggang, lalu ambil intan!';
+        fb.className = 'font-bold text-rose-600';
+      }
+    }
+
+    // ==============================
+    // AKTIVITAS 2: MATCHING KOSAKATA
+    // ==============================
+    const matchPairs = [
+      { key: 'manabuk', left: 'manabuk', right: 'menggali' },
+      { key: 'manyalam', left: 'manyalam', right: 'menyelam' },
+      { key: 'ganal', left: 'ganal', right: 'besar' },
+      { key: 'tatamu', left: 'tatamu', right: 'menemukan' }
+    ];
+    let selectedLeft = null;
+    let matchedCount = 0;
+
+    function resetMatching() {
+      selectedLeft = null;
+      matchedCount = 0;
+      const leftBox = document.getElementById('matchLeft');
+      const rightBox = document.getElementById('matchRight');
+      leftBox.innerHTML = '';
+      rightBox.innerHTML = '';
+      document.getElementById('matchFeedback').textContent = '';
+
+      matchPairs.forEach(p => {
+        const b = document.createElement('button');
+        b.className = 'match-left-btn w-full touch-btn px-4 py-3 rounded-2xl bg-white border-2 border-amber-300 font-display font-bold text-amber-950 text-left';
+        b.textContent = '🔹 ' + p.left;
+        b.dataset.key = p.key;
+        b.onclick = () => {
+          if (b.disabled) return;
+          playBeep('click');
+          document.querySelectorAll('.match-left-btn').forEach(x => x.classList.remove('ring-4', 'ring-amber-400'));
+          b.classList.add('ring-4', 'ring-amber-400');
+          selectedLeft = p.key;
+        };
+        leftBox.appendChild(b);
+      });
+
+      [...matchPairs].sort(() => Math.random() - 0.5).forEach(p => {
+        const b = document.createElement('button');
+        b.className = 'match-right-btn w-full touch-btn px-4 py-3 rounded-2xl bg-white border-2 border-sky-300 font-bold text-sky-900 text-left';
+        b.textContent = p.right;
+        b.dataset.key = p.key;
+        b.onclick = () => {
+          if (!selectedLeft || b.disabled) return;
+          const fb = document.getElementById('matchFeedback');
+          if (selectedLeft === p.key) {
+            playBeep('ok');
+            b.disabled = true;
+            b.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+            b.textContent = '✓ ' + p.right;
+            const lb = document.querySelector(`.match-left-btn[data-key="${selectedLeft}"]`);
+            if (lb) {
+              lb.disabled = true;
+              lb.classList.remove('ring-4', 'ring-amber-400');
+              lb.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+            }
+            selectedLeft = null;
+            matchedCount++;
+            addPoints(10);
+            fb.textContent = matchedCount === 4 ? '🎉 Semua pasangan benar! Hebat sekali!' : '✓ Pasangan cocok! (+10 Poin)';
+            fb.className = 'mt-3 font-bold text-emerald-700';
+          } else {
+            playBeep('err');
+            fb.textContent = '✗ Belum cocok, coba pasangkan lagi ya!';
+            fb.className = 'mt-3 font-bold text-rose-600';
+          }
+        };
+        rightBox.appendChild(b);
+      });
+    }
+
+    // ==============================
+    // GAME 1: CARI INTAN GALUH
+    // ==============================
+    let diamondSlots = [];
+    let foundDiamonds = 0;
+
+    function initDigGame() {
+      foundDiamonds = 0;
+      document.getElementById('diamondFoundCount').textContent = '0';
+      document.getElementById('digFeedback').textContent = '';
+      const total = 12;
+      diamondSlots = [];
+      while (diamondSlots.length < 3) {
+        const r = Math.floor(Math.random() * total);
+        if (!diamondSlots.includes(r)) diamondSlots.push(r);
+      }
+      const grid = document.getElementById('digGrid');
+      grid.innerHTML = '';
+      for (let i = 0; i < total; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'touch-btn h-20 sm:h-24 rounded-2xl bg-amber-700/80 hover:bg-amber-700 border-b-4 border-amber-900 text-2xl sm:text-3xl font-bold text-amber-100 flex items-center justify-center';
+        btn.textContent = '🪨';
+        btn.onclick = () => {
+          if (btn.disabled) return;
+          btn.disabled = true;
+          if (diamondSlots.includes(i)) {
+            playBeep('ok');
+            btn.className = 'touch-btn h-20 sm:h-24 rounded-2xl bg-sky-100 border-4 border-sky-500 text-3xl sm:text-4xl flex items-center justify-center animate-bounce-once';
+            btn.textContent = '💎';
+            foundDiamonds++;
+            addPoints(10);
+            document.getElementById('diamondFoundCount').textContent = foundDiamonds;
+            document.getElementById('digFeedback').textContent = foundDiamonds === 3
+              ? '🎉 Yey! Kamu menemukan semua Intan Galuh!'
+              : '✨ Kamu menemukan 1 Intan Galuh! (+10 Poin)';
+          } else {
+            playBeep('click');
+            btn.className = 'touch-btn h-20 sm:h-24 rounded-2xl bg-amber-200 border-2 border-amber-400 text-2xl flex items-center justify-center opacity-70';
+            btn.textContent = '💨';
+          }
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    // ==============================
+    // GAME 2: SUSUN KATA
+    // ==============================
+    const scrambleWords = [
+      { word: 'LINGGANGAN', hint: 'Petunjuk: Alat kayu berbentuk kerucut untuk mendulang intan.' },
+      { word: 'GALUH', hint: 'Petunjuk: Sebutan intan mentah yang baru ditemukan di Martapura.' },
+      { word: 'CEMPAKA', hint: 'Petunjuk: Kecamatan di Banjarbaru yang terkenal dengan pendulangan intan.' }
+    ];
+    let scIdx = 0;
+    let scPicked = [];
+
+    function loadScramble() {
+      const item = scrambleWords[scIdx];
+      scPicked = [];
+      document.getElementById('scrambleHint').textContent = item.hint;
+      document.getElementById('scrambleFeedback').textContent = '';
+      renderScrambleAns();
+      const letters = item.word.split('').sort(() => Math.random() - 0.5);
+      const box = document.getElementById('scrambleLetters');
+      box.innerHTML = '';
+      letters.forEach((ch, i) => {
+        const b = document.createElement('button');
+        b.className = 'touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-emerald-400 font-display font-bold text-xl text-emerald-900 hover:bg-emerald-100';
+        b.textContent = ch;
+        b.onclick = () => {
+          playBeep('click');
+          scPicked.push({ ch, btn: b });
+          b.disabled = true;
+          b.classList.add('opacity-30');
+          renderScrambleAns();
+        };
+        box.appendChild(b);
+      });
+    }
+
+    function renderScrambleAns() {
+      const box = document.getElementById('scrambleAnswerBox');
+      if (scPicked.length === 0) {
+        box.innerHTML = '<span class="text-slate-400 self-center text-sm">Klik huruf di bawah untuk menyusun kata...</span>';
+        return;
+      }
+      box.innerHTML = scPicked.map(p =>
+        `<span class="w-11 h-11 rounded-xl bg-emerald-600 text-white font-display font-bold text-xl flex items-center justify-center">${p.ch}</span>`
+      ).join('');
+    }
+
+    function clearScramble() {
+      playBeep('click');
+      scPicked.forEach(p => { p.btn.disabled = false; p.btn.classList.remove('opacity-30'); });
+      scPicked = [];
+      renderScrambleAns();
+      document.getElementById('scrambleFeedback').textContent = '';
+    }
+
+    function checkScramble() {
+      const guess = scPicked.map(p => p.ch).join('');
+      const target = scrambleWords[scIdx].word;
+      const fb = document.getElementById('scrambleFeedback');
+      if (guess === target) {
+        playBeep('ok');
+        addPoints(15);
+        fb.textContent = `✓ Benar! Kata tersebut adalah ${target}! (+15 Poin)`;
+        fb.className = 'text-center font-bold mt-3 text-emerald-700';
+      } else {
+        playBeep('err');
+        fb.textContent = '✗ Belum tepat, coba susun ulang hurufnya!';
+        fb.className = 'text-center font-bold mt-3 text-rose-600';
+      }
+    }
+
+    function nextScramble() {
+      scIdx = (scIdx + 1) % scrambleWords.length;
+      loadScramble();
+    }
+
+    // ==============================
+    // LATIHAN BENAR / SALAH
+    // ==============================
+    const latihanData = [
+      { q: '1. Penghasil intan di Banjarbaru adalah Kecamatan Cempaka.', ans: true, exp: 'Benar! Cempaka terkenal dengan Banyu Irang, Pumpung, dan Sungai Tiung.' },
+      { q: '2. Alat tradisional untuk mendulang intan bernama linggangan.', ans: true, exp: 'Benar! Linggangan berbentuk kerucut seperti caping terbalik.' },
+      { q: '3. Tri Sakti adalah nama intan yang ditemukan di Simpang Empat.', ans: false, exp: 'Salah! Intan Tri Sakti ditemukan di Kecamatan Cempaka.' },
+      { q: '4. Pendulangan intan paling tua ada di Borneo bagian selatan.', ans: true, exp: 'Benar! Terletak di sekitar aliran Sungai Riam Kanan dan Riam Kiwa.' },
+      { q: '5. Mandulang adalah pekerjaan menggosok intan.', ans: false, exp: 'Salah! Mandulang adalah mencari/memisahkan intan dari tanah dan pasir.' }
+    ];
+
+    function renderLatihan() {
+      const list = document.getElementById('latihanList');
+      list.innerHTML = latihanData.map((item, i) => `
+        <div class="p-4 sm:p-5 rounded-2xl bg-sky-50 border-2 border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1">
+            <p class="font-bold text-slate-800 text-base sm:text-lg">${item.q}</p>
+            <p id="latFb-${i}" class="text-sm font-bold mt-1 hidden"></p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="answerLatihan(${i}, true)" class="touch-btn px-4 py-2 rounded-xl bg-white border-2 border-emerald-400 font-bold text-emerald-800 hover:bg-emerald-100">✓ Benar</button>
+            <button onclick="answerLatihan(${i}, false)" class="touch-btn px-4 py-2 rounded-xl bg-white border-2 border-rose-400 font-bold text-rose-800 hover:bg-rose-100">✗ Salah</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function answerLatihan(idx, choice) {
+      const item = latihanData[idx];
+      const fb = document.getElementById('latFb-' + idx);
+      fb.classList.remove('hidden', 'text-emerald-700', 'text-rose-600');
+      if (choice === item.ans) {
+        playBeep('ok');
+        addPoints(5);
+        fb.textContent = '✓ ' + item.exp;
+        fb.classList.add('text-emerald-700');
+      } else {
+        playBeep('err');
+        fb.textContent = '✗ ' + item.exp;
+        fb.classList.add('text-rose-600');
+      }
+    }
+
+    // ==============================
+    // KUIS AKHIR (10 SOAL)
+    // ==============================
+    const quizData = [
+      { q: 'Intan didapatkan melalui proses yang panjang karena letaknya ada di dalam ...', opts: ['laut', 'tanah', 'wadah', 'pohon'], ans: 1, exp: 'Intan berada di dalam lapisan tanah/pasir purba.' },
+      { q: 'Daerah di Kabupaten Banjar yang menjadi penghasil intan adalah ...', opts: ['Cempaka', 'Banjarbaru', 'Karang Intan', 'Martapura'], ans: 2, exp: 'Karang Intan merupakan salah satu kecamatan penghasil intan di Kab. Banjar.' },
+      { q: 'Daerah yang BUKAN termasuk pendulangan intan di Kec. Simpang Empat adalah ...', opts: ['Sungai Pinang', 'Luk Cantung', 'Sungai Jaring', 'Awang Bangkal'], ans: 3, exp: 'Awang Bangkal berada di Kecamatan Karang Intan.' },
+      { q: 'Daerah di Kota Banjarbaru yang menjadi penghasil intan adalah ...', opts: ['Cempaka', 'Banjarbaru', 'Karang Intan', 'Martapura'], ans: 0, exp: 'Kecamatan Cempaka berada di wilayah Kota Banjarbaru.' },
+      { q: 'Pekerjaan untuk menghasilkan/mencari intan disebut ...', opts: ['manggosok', 'manabuk', 'manjual', 'mandulang'], ans: 3, exp: 'Mandulang adalah kegiatan mencari dan memisahkan intan.' },
+      { q: 'Alat tradisional yang dipakai untuk mendulang intan adalah ...', opts: ['mesin sedot', 'linggangan', 'bakul', 'tukul'], ans: 1, exp: 'Linggangan berbentuk kerucut seperti topi caping terbalik.' },
+      { q: 'Pendulangan intan yang tanahnya diambil dari dasar sungai dengan cara menyelam adalah ...', opts: ['pasiraman', 'luang dalam', 'luang surut', 'panyambaran'], ans: 0, exp: 'Pasiraman dilakukan dengan menyelam saat musim kemarau.' },
+      { q: 'Pendulangan intan yang dekat dengan permukaan tanah dan tidak terlalu dalam adalah ...', opts: ['luang dalam', 'luang surut', 'pasiraman', 'luang tangah'], ans: 1, exp: 'Luang surut berada dekat permukaan tanah.' },
+      { q: 'Pendulangan intan yang jauh dari permukaan tanah (bisa sampai 24 m) adalah ...', opts: ['luang dalam', 'luang surut', 'pasiraman', 'luang tangah'], ans: 0, exp: 'Luang dalam dihitung dengan ukuran tangga sekitar 1,5 m.' },
+      { q: 'Si Jalun, Si Kijip, dan Puteri Gumilir Awan adalah nama intan yang didapat di Kecamatan ...', opts: ['Karang Intan', 'Pengaron', 'Cempaka', 'Astambul'], ans: 0, exp: 'Ketiga intan tersebut terkenal berasal dari Karang Intan.' }
+    ];
+    let qIndex = 0;
+    let qAnswered = false;
+    let qCorrectCount = 0;
+
+    function resetQuiz() {
+      qIndex = 0;
+      qCorrectCount = 0;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      qAnswered = false;
+      const item = quizData[qIndex];
+      document.getElementById('quizNumber').textContent = qIndex + 1;
+      document.getElementById('quizProgressBar').style.width = ((qIndex + 1) * 10) + '%';
+      document.getElementById('quizQuestion').textContent = item.q;
+      document.getElementById('quizNextBtn').classList.add('hidden');
+      const fb = document.getElementById('quizFeedbackBox');
+      fb.classList.add('hidden');
+
+      const optsBox = document.getElementById('quizOptions');
+      optsBox.innerHTML = '';
+      const labels = ['A', 'B', 'C', 'D'];
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'touch-btn p-4 rounded-2xl bg-white border-2 border-sky-200 font-bold text-slate-800 text-left hover:bg-sky-100 flex items-center gap-3';
+        b.innerHTML = `<span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-900 font-display flex items-center justify-center shrink-0">${labels[i]}</span><span>${opt}</span>`;
+        b.onclick = () => selectQuizAnswer(i, b);
+        optsBox.appendChild(b);
+      });
+    }
+
+    function selectQuizAnswer(choice, btn) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const item = quizData[qIndex];
+      const fb = document.getElementById('quizFeedbackBox');
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-400');
+
+      if (choice === item.ans) {
+        playBeep('ok');
+        qCorrectCount++;
+        addPoints(10);
+        btn.classList.add('bg-emerald-100', 'border-emerald-500');
+        fb.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-900');
+        fb.innerHTML = `<strong>✓ Hebat! Jawabanmu Benar.</strong><p class="text-sm mt-1">${item.exp}</p>`;
+      } else {
+        playBeep('err');
+        btn.classList.add('bg-rose-100', 'border-rose-500');
+        fb.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+        fb.innerHTML = `<strong>✗ Belum tepat.</strong><p class="text-sm mt-1">${item.exp}</p>`;
+      }
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.textContent = qIndex === quizData.length - 1 ? 'Lihat Hasil 🏆' : 'Soal Selanjutnya ➡️';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      if (qIndex < quizData.length - 1) {
+        qIndex++;
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      state.quizCorrect = qCorrectCount;
+      state.quizWrong = quizData.length - qCorrectCount;
+      state.quizScore = qCorrectCount * 10;
+      saveState();
+
+      document.getElementById('resScore').textContent = state.quizScore;
+      document.getElementById('resCorrect').textContent = state.quizCorrect;
+      document.getElementById('resWrong').textContent = state.quizWrong;
+      document.getElementById('resTotalPoints').textContent = state.points;
+
+      const icon = document.getElementById('resultBadgeIcon');
+      const title = document.getElementById('resultBadgeTitle');
+      const msg = document.getElementById('resultBadgeMsg');
+      if (state.quizScore >= 80) {
+        icon.textContent = '👑';
+        title.textContent = 'Luar Biasa! Duta Intan Banjar!';
+        msg.textContent = 'Kamu menguasai materi proses pendulangan intan tradisional dengan sangat baik!';
+      } else if (state.quizScore >= 60) {
+        icon.textContent = '🏅';
+        title.textContent = 'Hebat! Terus Semangat!';
+        msg.textContent = 'Pemahamanmu sudah bagus. Yuk ulangi sedikit bagian materi agar nilaimu semakin sempurna!';
+      } else {
+        icon.textContent = '💪';
+        title.textContent = 'Tetap Semangat Belajar!';
+        msg.textContent = 'Jangan menyerah! Buka kembali halaman Materi lalu coba kuis lagi ya.';
+      }
+      navigateTo('hasil');
+    }
+
+    // ==============================
+    // REFLEKSI
+    // ==============================
+    function selectEmoji(btn, text) {
+      playBeep('ok');
+      document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('ring-4', 'ring-sky-400', 'bg-sky-100'));
+      btn.classList.add('ring-4', 'ring-sky-400', 'bg-sky-100');
+      document.getElementById('refFeedback').textContent = 'Terima kasih: "' + text + '"';
+    }
+
+    function submitRefleksi() {
+      playBeep('ok');
+      addPoints(10);
+      document.getElementById('refFeedback').textContent = '✓ Refleksimu berhasil disimpan! Kamu mendapat bonus +10 Poin! 🌟';
+    }
+
+    // ==============================
+    // INISIALISASI SAAT DIMUAT
+    // ==============================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderUI();
+      resetUrutkan();
+      resetMatching();
+      initDigGame();
+      loadScramble();
+      renderLatihan();
+      renderQuizQuestion();
+    });
+  </script>
+</body>
+</html>
